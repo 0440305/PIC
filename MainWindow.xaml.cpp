@@ -127,14 +127,14 @@ void winrt::PIC::implementation::MainWindow::IconImageButton_Click(winrt::Window
 	mainGrid().Visibility(Visibility::Visible);
 	AboutSpalashGrid().Visibility(Visibility::Visible);
     AboutTextTitleButton().IsEnabled(false);
-    ShowAboutSpalashGridStoryboard().Begin();
-	ShowAboutTextStoryboard().Begin();
     AboutTextBlock1().Opacity(0);
     AboutTextBlock2().Opacity(0);
     AboutTextBlock3().Opacity(0);
     AboutTextBlock4().Opacity(0);
     AboutTextBlock5().Opacity(0);
     AboutTextBlock6().Opacity(0);
+    ShowAboutSpalashGridStoryboard().Begin();
+	ShowAboutTextStoryboard().Begin();
 	
 }
 

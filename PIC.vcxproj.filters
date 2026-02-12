@@ -16,6 +16,7 @@
   <ItemGroup>
     <ClInclude Include="pch.h" />
     <ClInclude Include="MSVS.h" />
+    <ClInclude Include="json.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Assets\Wide310x150Logo.scale-200.png">
@@ -49,6 +50,12 @@
       <Filter>Assets</Filter>
     </Image>
     <Image Include="Assets\stay.jpg">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\background-1.jpg">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\background-2.jpg">
       <Filter>Assets</Filter>
     </Image>
   </ItemGroup>

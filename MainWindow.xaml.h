@@ -11,12 +11,16 @@
 #include<sstream>
 #include <stdexcept>
 #include "MSVS.h"
+#include "json.hpp"
 #pragma comment(lib, "Bcrypt.lib")
 
-#define _ALPHA_
+//#define _ALPHA_
+
+using json = nlohmann::json;
 
 #ifndef __IWindowNative_INTERFACE_DEFINED__
 #define __IWindowNative_INTERFACE_DEFINED__
+
 
 #include <Unknwn.h>
 #include <MainWindow.g.h>
@@ -210,7 +214,7 @@ namespace winrt::PIC::factory_implementation
     };
 }
 
-#if defined(NDEBUG)&&(defined(_BETA_)||defined(_ALPHA_)||defined(_PREVIEW_)||defined(_SNAPSHOT_))
+#if defined(NDEBUG)&&(defined(_ALPHA_)||defined(_INTERNAL_TEST_))
 #error 请使用Debug模式编译
 #endif
 
@@ -225,7 +229,7 @@ inline void winrt::PIC::implementation::MainWindow::debugtextinit() {
 }
 #endif
 
-#if defined(_BETA_)||defined(_ALPHA_)||defined(_PREVIEW_)||defined(_SNAPSHOT_)
+#if defined(_BETA_)||defined(_PREVIEW_)||defined(_SNAPSHOT_)||defined(_INTERNAL_TEST_)
 inline void winrt::PIC::implementation::MainWindow::betatextinit() {
     BetaText().Visibility(winrt::Microsoft::UI::Xaml::Visibility::Visible);
     BetaText().Opacity(1);

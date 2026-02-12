@@ -11,8 +11,11 @@
 
     <Grid Loaded="Grid_Loaded">
         <Grid x:Name="mainGrid" Opacity="0">
+            <Grid.Background>
+                <ImageBrush ImageSource="/Assets/background-1.jpg" Opacity="1" Stretch="Uniform"/>
+            </Grid.Background>
             <Button x:Name="IconImageButton" Background="Transparent" Click="IconImageButton_Click" HorizontalAlignment="Right" VerticalAlignment="Top" BorderThickness="0" Height="70" Width="100">
-                <Image Source="/Assets/StoreLogo.png" Height="70" Width="70" x:Name="IconImage"/>
+                <Image Source="/Assets/StoreLogo.png" Height="70" Width="70" x:Name="IconImage" Opacity="0.5"/>
             </Button>
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical" Spacing="45">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal">
@@ -57,11 +60,14 @@
             </StackPanel>
         </Grid>
         <Grid x:Name="startSpalashGrid" Opacity="1">
+            <Grid.Background>
+                <ImageBrush ImageSource="/Assets/background-2.jpg" Stretch="Uniform"/>
+            </Grid.Background>
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical">
                     <TextBlock FontSize="36" FontWeight="Bold" HorizontalAlignment="Center">PIC</TextBlock>
                     <TextBlock FontSize="16" FontWeight="Bold" Foreground="#666666">新型密码工具箱</TextBlock>
-                    <Image HorizontalAlignment="Center" Source="/Assets/StoreLogo.png" Height="100" Width="100" Stretch="Uniform"/>
+                    <Image HorizontalAlignment="Center" Source="/Assets/StoreLogo.png" Height="100" Width="100" Stretch="Uniform" Opacity="0.5"/>
                 </StackPanel>
             </StackPanel>
         </Grid>
@@ -70,6 +76,7 @@
                 <Button x:Name="AboutTextTitleButton" Click="AboutTextTitleButton_Click" BorderThickness="0" Background="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center">
                     <TextBlock FontSize="36" FontWeight="Bold">关于</TextBlock>
                 </Button>
+                <TextBlock FontSize="16" FontWeight="Bold">PIC alpha0.2版</TextBlock>
                 <TextBlock FontSize="16" FontWeight="Bold" x:Name="AboutTextBlock1" Opacity="0">作者BUID: 3493122199783576</TextBlock>
                 <TextBlock FontSize="16" FontWeight="Bold" x:Name="AboutTextBlock2" Opacity="0">作者B昵称: 吓人的牛奶</TextBlock>
                 <TextBlock FontSize="16" FontWeight="Bold" x:Name="AboutTextBlock3" Opacity="0">bug反馈＆建议提交: </TextBlock>
