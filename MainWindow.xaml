@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="PIC.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PIC"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="PIC">
+
+    <Grid Loaded="Grid_Loaded">
+        <Grid x:Name="mainGrid" Opacity="0">
+            <Button x:Name="IconImageButton" Background="Transparent" Click="IconImageButton_Click" HorizontalAlignment="Right" VerticalAlignment="Top" BorderThickness="0" Height="70" Width="100">
+                <Image Source="/Assets/StoreLogo.png" Height="70" Width="70" x:Name="IconImage"/>
+            </Button>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical" Spacing="45">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal">
+                    <!--密码强度检测-->
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical">
+                        <TextBlock FontSize="15" FontWeight="Bold" HorizontalAlignment="Center">密码强度检测</TextBlock>
+                        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5" Padding="5">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal" Spacing="15">
+                                <TextBox x:Name="MessageTextBox" Height="30" Width="100" IsEnabled="False" PlaceholderText="结果将会在这里显示" FontSize="9"/>
+                                <TextBox x:Name="inputPasswordTextBox" PlaceholderText="请输入文本" FontSize="12" Height="30" Width="100"/>
+                                <Button x:Name="checkPasswordButton" FontSize="12" FontWeight="Bold" Click="checkPasswordButton_Click">检测密码强度</Button>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical" Spacing="20">
+                        <!--生成字母密码-->
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical">
+                            <TextBlock FontSize="15" FontWeight="Bold" HorizontalAlignment="Center">生成字母密码</TextBlock>
+                            <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5" Padding="5">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal" Spacing="15">
+                                    <TextBox x:Name="MakePassword1TextBox" PlaceholderText="生成的密码将显示在这里" FontSize="12" Height="30" Width="150" IsEnabled="False"/>
+                                    <TextBox x:Name="MakePassword1LengthTextBox" PlaceholderText="请输入密码长度" FontSize="12" Height="30" Width="100"/>
+                                    <Button x:Name="MakePassword1Button" Click="MakePassword1Button_Click">生成密码</Button>
+                                    <Button x:Name="MakePassword1CopyButton" Click="MakePassword1CopyButton_Click" IsEnabled="False">复制密码</Button>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                        <!--生成混合密码-->
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical">
+                            <TextBlock FontSize="15" FontWeight="Bold" HorizontalAlignment="Center">生成混合密码</TextBlock>
+                            <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5" Padding="5">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal" Spacing="15">
+                                    <TextBox x:Name="getPasswordTextBox" PlaceholderText="生成的密码将显示在这里" FontSize="12" Height="30" Width="150" IsEnabled="False"/>
+                                    <TextBox x:Name="getPasswordLengthTextBox" PlaceholderText="请输入密码长度" FontSize="12" Height="30" Width="100"/>
+                                    <Button x:Name="getPasswordButton" Click="getPasswordButton_Click">生成密码</Button>
+                                    <Button x:Name="getPasswordCopyButton" Click="getPasswordCopyButton_Click" IsEnabled="False">复制密码</Button>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+        <Grid x:Name="startSpalashGrid" Opacity="1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical">
+                    <TextBlock FontSize="36" FontWeight="Bold" HorizontalAlignment="Center">PIC</TextBlock>
+                    <TextBlock FontSize="16" FontWeight="Bold" Foreground="#666666">新型密码工具箱</TextBlock>
+                    <Image HorizontalAlignment="Center" Source="/Assets/StoreLogo.png" Height="100" Width="100" Stretch="Uniform"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+        <Grid x:Name="AboutSpalashGrid" Opacity="0">
+            <StackPanel Orientation="Vertical" Spacing="10">
+                <Button x:Name="AboutTextTitleButton" Click="AboutTextTitleButton_Click" BorderThickness="0" Background="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center">
+                    <TextBlock FontSize="36" FontWeight="Bold">关于</TextBlock>
+                </Button>
+                <TextBlock FontSize="16" FontWeight="Bold" x:Name="AboutTextBlock1" Opacity="0">作者BUID: 3493122199783576</TextBlock>
+                <TextBlock FontSize="16" FontWeight="Bold" x:Name="AboutTextBlock2" Opacity="0">作者B昵称: 吓人的牛奶</TextBlock>
+                <TextBlock FontSize="16" FontWeight="Bold" x:Name="AboutTextBlock3" Opacity="0">bug反馈＆建议提交: </TextBlock>
+                <TextBlock FontSize="16" FontWeight="Bold" x:Name="AboutTextBlock4" Opacity="0">本软件使用WinUI3开发，无特定编译器可能无法编译源代码</TextBlock>
+                <TextBlock FontSize="16" FontWeight="Bold" x:Name="AboutTextBlock5" Opacity="0">特别鸣谢:</TextBlock>
+                <StackPanel Orientation="Horizontal" Spacing="35" x:Name="AboutTextBlock6" Opacity="0">
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal" Spacing="20">
+                            <TextBlock FontSize="14">Joey</TextBlock>
+                            <Border CornerRadius="5">
+                                <Image Source="/Assets/Joey.png" Width="30" Height="30"  Stretch="Uniform" />
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock FontSize="14">湫帛</TextBlock>
+                            <Border CornerRadius="5">
+                                <Image Source="/Assets/湫帛.jpg" Width="30" Height="30" Stretch="Uniform"/>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock FontSize="14">๏~๏</TextBlock>
+                            <Border CornerRadius="5">
+                                <Image Source="/Assets/๏~๏.jpg" Width="30" Height="30" Stretch="Uniform"/>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock FontSize="14">st_ay</TextBlock>
+                            <Border CornerRadius="5">
+                                <Image Source="/Assets/stay.jpg" Width="30" Height="30" Stretch="Uniform" />
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock x:Name="AboutTextBlock7" Opacity="0" FontSize="16" FontWeight="Bold">版本A(lpha)0.1</TextBlock>
+                <TextBlock FontSize="16" FontWeight="Bold">单击"关于"以关闭</TextBlock>
+            </StackPanel>
+        </Grid>
+        <!--底部提示栏-->
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Bottom" Orientation="Vertical">
+            <TextBlock x:Name="DebugText" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Bottom" Foreground="red" Visibility="Collapsed">你正处于调试模式中！</TextBlock>
+            <TextBlock x:Name="BetaText" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Bottom" Foreground="red" Visibility="Collapsed">警告:你现在使用的是一个测试版本，出现的任何bug均属正常现象</TextBlock>
+        </StackPanel>
+        <!--动画部分-->
+        <Grid.Resources>
+            <Storyboard x:Name="startStoryboard" Completed="startStoryboard_Completed">
+                <DoubleAnimation Storyboard.TargetName="startSpalashGrid" Storyboard.TargetProperty="Opacity" From="1" To="0" Duration="0:0:0.5"/>
+                <DoubleAnimation Storyboard.TargetName="mainGrid" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5"/> 
+            </Storyboard>
+            <Storyboard x:Name="ShowAboutSpalashGridStoryboard" Completed="ShowAboutSpalashGridStoryboard_Completed">
+                <DoubleAnimation Storyboard.TargetName="mainGrid" Storyboard.TargetProperty="Opacity" From="1" To="0" Duration="0:0:0.5"/>
+                <DoubleAnimation Storyboard.TargetName="AboutSpalashGrid" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5"/>
+            </Storyboard>
+            <Storyboard x:Name="CloseAboutTextStoryboard" Completed="CloseAboutTextStoryboard_Completed">
+                <DoubleAnimation Storyboard.TargetName="mainGrid" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5"/>
+                <DoubleAnimation Storyboard.TargetName="AboutSpalashGrid" Storyboard.TargetProperty="Opacity" From="1" To="0" Duration="0:0:0.5"/>
+            </Storyboard>
+            <Storyboard x:Name="ShowAboutTextStoryboard" Completed="ShowAboutTextStoryboard_Completed">
+                <DoubleAnimation Storyboard.TargetName="AboutTextBlock1" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5" BeginTime="0:0:0"/>
+                <DoubleAnimation Storyboard.TargetName="AboutTextBlock2" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5" BeginTime="0:0:0.3"/>
+                <DoubleAnimation Storyboard.TargetName="AboutTextBlock3" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5" BeginTime="0:0:0.7"/>
+                <DoubleAnimation Storyboard.TargetName="AboutTextBlock4" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5" BeginTime="0:0:1.2"/>
+                <DoubleAnimation Storyboard.TargetName="AboutTextBlock5" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5" BeginTime="0:0:1.7"/>
+                <DoubleAnimation Storyboard.TargetName="AboutTextBlock6" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5" BeginTime="0:0:2.2"/>
+            </Storyboard>
+        </Grid.Resources>
+    </Grid>
+</Window> 
+
+   
